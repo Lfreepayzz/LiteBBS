@@ -63,25 +63,6 @@ https://example.com/install
 
 仓库提供的路由示例和页面链接以站点根路径为基准，建议使用独立域名或子域名部署。
 
-安装完成后，移除 `LITEBBS_INSTALL_SECRET` 并重新加载 PHP Web 进程。恢复未完成的安装也需要设置密钥并通过 HTTPS 认证。数据库配置和安装锁默认保存在程序目录下。
-
-```text
-private/config.php
-private/install.lock
-```
-
-不要将 `private/` 暴露给 Web 访问。项目提供的 Apache 和 Nginx 规则已拒绝该目录。
-
-## 数据库权限
-
-应用数据库用户至少需要目标数据库的以下权限：
-
-```sql
-GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, REFERENCES, DROP
-ON `forum_db`.* TO 'forum_app'@'WEB_SERVER_IP';
-```
-
-`WEB_SERVER_IP` 必须是 MySQL/MariaDB 实际看到的 Web 服务器来源地址。IPv4、IPv6、`localhost` 和 `127.0.0.1` 属于不同的授权匹配项。
 
 ## 后台管理
 
@@ -109,59 +90,3 @@ ON `forum_db`.* TO 'forum_app'@'WEB_SERVER_IP';
 ```text
 https://github.com/Lfreepayzz/LiteBBS
 ```
-
-在后台“程序更新”页面（`/admin/extensions`）可检查 `main` 分支的最新文件树。下载更新包后，由管理员确认覆盖更新。程序会在替换前备份已有的受管文件。
-
-不会被后台更新覆盖的内容：
-
-```text
-private/
-uploads/
-cache/
-market-packages/
-数据库
-```
-
-更新仓库必须包含完整项目源码，至少包括：
-
-```text
-index.php
-install.php
-app/
-database/
-plugins/
-scripts/
-templates/
-```
-
-## 安全与运维
-
-- 生产环境建议启用 HTTPS，以保护登录凭据和会话数据。
-- 安装期间将 `/install` 和 `/install.php` 限制在受信任的管理网络。若使用自定义 Web 配置，确保安装请求的 `Authorization` 头传递给 PHP 且不会被记录。
-- `private/` 必须由 Web 服务器拒绝访问。
-- 不要通过网页直接安装未经审查的 PHP 模板或插件。
-- PHP 插件与应用运行在同一 PHP 进程中。管理员审核插件代码后，可在后台安装、升级和启用，所需迁移会随操作执行。新插件安装后默认为停用。
-- 单独使用 CLI 执行插件迁移时，仍须设置 `LITEBBS_ALLOW_TRUSTED_PLUGINS=1` 并传入 `--allow-trusted-migrations`。
-- 更新前保留数据库和文件备份。
-- 通过进程管理器定期运行清理脚本，并持续运行通知、扩展 outbox、扩展任务和主题浏览量 worker。PHP CLI 必须与 Web 使用相同的 PHP 版本、扩展和 `private/config.php`：
-
-```sh
-php scripts/cleanup.php
-php scripts/notifications-worker.php
-php scripts/outbox-worker.php
-php scripts/extension-worker.php
-php scripts/flush-topic-views.php
-```
-
-这些脚本每次调用处理一批任务后退出，应由进程管理器或定时器按部署配置周期调用；不要通过 Web 请求执行。部署参数、队列监控和 Redis 配置见 [`deployment/README.md`](deployment/README.md)。附件清理脚本仅在启用 ZIP 附件插件时需要：`php scripts/cleanup-attachments.php`。
-
-## 开发文档
-
-- [架构与开发约定](ARCHITECTURE.md)
-- [主题开发](模板开发文档.md)
-- [插件开发](插件开发文档.md)
-- [生产部署](deployment/README.md)
-
-## 许可证
-
-本项目声明采用 Apache License 2.0。当前源码目录未附许可证正文。
