@@ -2213,6 +2213,18 @@ function extension_runtime_plugins(): array
     $generation = cache_version('plugins');
     if (isset($eligible[$generation])) return $eligible[$generation];
 
+    // Eligibility depends only on the plugin generation and on-disk manifests.
+    // Manifests are themselves cached for a few seconds, so a matching short TTL
+    // lets a busy worker skip re-resolving dependencies, core-version checks and
+    // the per-request skip logging on every request. Admin enable/disable/upgrade
+    // bumps the generation (immediate recompute); manual disk edits stay bounded
+    // by the same window as the manifest cache.
+    $runtimeKey = 'runtime-plugins:v1:'.$generation;
+    $cached = null;
+    if (\LiteBBS\Framework\RuntimeCache::get($runtimeKey, $cached) && is_array($cached)) {
+        return $eligible[$generation] = $cached;
+    }
+
     $enabled = array_column(extension_enabled_plugins(), null, 'name');
     $versions = [];
     foreach ($enabled as $id => $record) $versions[$id] = ['version'=>(string)$record['version'], 'enabled'=>true];
@@ -2246,6 +2258,7 @@ function extension_runtime_plugins(): array
             error_log('extension plugin '.$id.' skipped: a dependency is unavailable at runtime.');
         }
     } while ($changed);
+    \LiteBBS\Framework\RuntimeCache::put($runtimeKey, $plugins, 5);
     return $eligible[$generation] = $plugins;
 }
 
