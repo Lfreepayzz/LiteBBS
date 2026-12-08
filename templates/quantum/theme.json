@@ -1,0 +1,18 @@
+{
+  "name": "quantum",
+  "version": "1.0.0",
+  "requires": ">=1.0 <2.0",
+  "entry": "layout.php",
+  "title": "Quantum 论坛主题",
+  "author": "LiteBBS",
+  "pagination": { "home": 20, "category": 20, "topic": 20 },
+  "settings": {
+    "accent": { "type": "color", "label": "主色调", "default": "#22d3ee" },
+    "accent_2": { "type": "color", "label": "辅助色调", "default": "#8b5cf6" },
+    "show_sidebar": { "type": "checkbox", "label": "显示侧栏", "default": true }
+  },
+  "assets": [
+    { "path": "theme.css", "pages": ["all"] },
+    { "path": "theme.js", "pages": ["all"] }
+  ]
+}
