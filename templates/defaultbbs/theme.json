@@ -5,6 +5,7 @@
   "entry": "layout.php",
   "title": "官方论坛主题",
   "author": "LiteBBS",
+  "capabilities": ["feed_participants"],
   "assets": [
     { "path": "theme.css", "pages": ["all"] },
     { "path": "home.css", "pages": ["home", "category"] },

@@ -43,7 +43,7 @@
         <p>分享你的见解、经验和灵感，与社区成员一起认真讨论。</p>
         <?php if ($user): ?><a class="sidebar-primary" href="/new">发起新讨论</a><?php else: ?><a class="sidebar-primary" href="/register">加入社区</a><a class="sidebar-secondary" href="/login">已有账号？登录</a><?php endif; ?>
       </section>
-      <section class="sidebar-card">
+      <section class="sidebar-card" id="categories">
         <div class="sidebar-heading"><h2>讨论分区</h2><a href="/">全部</a></div>
         <nav class="category-list" aria-label="讨论分区"><?= $left ?></nav>
       </section>
@@ -57,6 +57,18 @@
   </div>
    <?= $theme_slots['footer_before'] ?? '' ?><?= $theme_slots['footer'] ?? '' ?>
   <footer class="site-footer"><span><?= e($c['site'] ?? 'LiteBBS') ?></span><span>保持好奇，认真交流。</span></footer>
+  <nav class="mobile-tabbar" aria-label="底部导航">
+    <a href="/"<?= $isHomePage ? ' aria-current="page"' : '' ?>><span class="tabbar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span><span>主页</span></a>
+    <label class="tabbar-tab" aria-label="打开讨论分区"><input class="visually-hidden category-sheet-toggle" type="checkbox" id="category-sheet-toggle"><span class="tabbar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span>分区</span></label>
+    <a href="<?= $user ? '/new' : '/login?return_to=%2Fnew' ?>"<?= str_starts_with($requestPath, '/new') ? ' aria-current="page"' : '' ?>><span class="tabbar-icon tabbar-fab" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.8v10.4M6.8 12h10.4"/></svg></span><span>发帖</span></a>
+    <a href="<?= $user ? '/messages' : '/login?return_to=%2Fmessages' ?>"<?= str_starts_with($requestPath, '/messages') ? ' aria-current="page"' : '' ?>><span class="tabbar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 6.9c0-1.2 1-2.2 2.2-2.2h10.6c1.2 0 2.2 1 2.2 2.2v6c0 1.2-1 2.2-2.2 2.2H9.9l-3.3 3.1v-3.1h-.1c-1.1 0-2-1-2-2.2z"/></svg></span><span>消息</span><?php if ($user && ($unreadMessages ?? 0) > 0): ?><span class="tabbar-badge"><?= $unreadMessages > 99 ? '99+' : (int)$unreadMessages ?></span><?php endif; ?></a>
+    <a href="<?= $user ? '/me' : '/login?return_to=%2Fme' ?>"<?= str_starts_with($requestPath, '/me') && !str_starts_with($requestPath, '/messages') ? ' aria-current="page"' : '' ?>><span class="tabbar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6"/><path d="M5 20c.8-3.4 3.6-5.2 7-5.2s6.2 1.8 7 5.2"/></svg></span><span>我的</span></a>
+  </nav>
+  <label class="category-sheet-scrim" for="category-sheet-toggle" aria-hidden="true"></label>
+  <section class="category-sheet" aria-label="讨论分区">
+    <div class="category-sheet-head"><h2>讨论分区</h2><a href="/">全部</a><label class="category-sheet-close" for="category-sheet-toggle">完成</label></div>
+    <nav class="category-list"><?= $left ?></nav>
+  </section>
   <?= $theme_slots['body_end'] ?? '' ?>
   <?= $plugin_javascripts ?>
 </body>

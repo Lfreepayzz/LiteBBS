@@ -6,7 +6,7 @@ final class SiteStatsPlugin implements LiteBBSPlugin
     public function boot(PluginContext $context): void
     {
         $context->assets()->css('assets/style.css');
-        $context->slots()->add('sidebar.sections', static fn(array $view): string => site_stats_render_sidebar(), 100);
+        $context->slots()->add('sidebar.sections', static fn(array $view): string => ($view['path'] ?? '') === '/' ? site_stats_render_sidebar() : '', 100);
     }
 }
 
@@ -24,7 +24,11 @@ function site_stats_render_sidebar(): string
     });
     $stats = is_array($data['stats'] ?? null) ? $data['stats'] : ['topics'=>0, 'replies'=>0, 'users'=>0];
     $users = is_array($data['users'] ?? null) ? $data['users'] : [];
-    $html = '<aside class="site-stats-sidebar"><div class="site-stats-heading"><h2>站点统计</h2></div><p class="site-stats-summary"><span>主题 <strong>'.number_format((int)$stats['topics']).'</strong></span><i aria-hidden="true">·</i><span>回复 <strong>'.number_format((int)$stats['replies']).'</strong></span><i aria-hidden="true">·</i><span>用户 <strong>'.number_format((int)$stats['users']).'</strong></span></p><h3>最新用户</h3>';
+    $html = '<aside class="site-stats-sidebar"><div class="site-stats-heading"><h2>站点统计</h2></div><dl class="site-stats-summary">';
+    foreach ([['主题', $stats['topics']], ['回复', $stats['replies']], ['用户', $stats['users']]] as [$label, $value]) {
+        $html .= '<div class="site-stats-item"><dt>'.$label.'</dt><dd>'.number_format((int)$value).'</dd></div>';
+    }
+    $html .= '</dl><h3>最新用户</h3>';
     if (!$users) return $html.'<p class="site-stats-empty">暂无用户。</p></aside>';
 
     $html .= '<ul class="site-stats-users">';
