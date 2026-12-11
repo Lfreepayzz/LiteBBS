@@ -21,7 +21,7 @@ foreach ($pages as $item) {
 if ($nextUrl === '' && $more) $nextUrl = (string)($pagination['next_url'] ?? '');
 ?>
 <nav class="pagination" aria-label="<?= $context === 'topic' ? '回复分页' : '主题分页' ?>">
-  <?php if ($page > 1): ?><a class="pagination-step" href="<?= e($prevUrl) ?>" rel="prev">上一页</a><?php endif; ?>
+  <?php if ($page > 1 && $prevUrl !== ''): ?><a class="pagination-step" href="<?= e($prevUrl) ?>" rel="prev">上一页</a><?php endif; ?>
   <?php if ($pages): ?>
     <?php $previous = 0; foreach ($pages as $item): ?>
       <?php if ($previous > 0 && $item['number'] > $previous + 1): ?><span class="pagination-gap" aria-hidden="true">…</span><?php endif; ?>

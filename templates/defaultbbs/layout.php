@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="/assets/index.svg?v=<?= e(asset_version(__DIR__.'/../../assets/index.svg')) ?>" type="image/svg+xml">
   <?= seo_head($title, $description, $indexable, $canonical, $c) ?>
+  <?= !empty($indexable) ? seo_breadcrumb_jsonld($canonical, $title) : '' ?>
   <?= $theme_assets ?>
   <?= $plugin_stylesheets ?>
   <?= $theme_slots['head'] ?? '' ?>
