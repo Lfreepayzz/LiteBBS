@@ -1269,6 +1269,7 @@ if ($method === 'POST') {
             extension_enqueue_async_event('user.updated', ['user_id'=>$id,'actor_id'=>(int)$actor['id'],'role'=>$role,'status'=>$status,'is_developer'=>$developer]);
         });
         invalidate('users');
+        invalidate('profile-user:'.$id);
         redirect('/admin/users');
     }
 
