@@ -351,16 +351,20 @@ $siteName = $c['site'] ?? 'LiteBBS';
             $navPath = $requestPath === '/admin/users/edit' ? '/admin/users' : $requestPath;
             $current = $navPath === $url;
             $active = $current || isset($children[$requestPath]);
+            $groupId = $children ? 'admin-submenu-'.substr(md5($url), 0, 8) : '';
         ?>
+            <?php if ($children): ?><div class="admin-menu-group"><?php endif; ?>
             <a class="admin-link<?=$active ? ' active' : ''?>" href="<?=e($url)?>"<?=$current ? ' aria-current="'.($pluginManagementPage !== null ? 'location' : 'page').'"' : ''?>>
                 <span class="admin-menu-icon"><?=admin_navigation_icon($icon)?></span><?=e($label)?>
             </a>
             <?php if ($children): ?>
-                <div class="admin-submenu">
+                <button type="button" class="admin-submenu-toggle" aria-controls="<?=e($groupId)?>" aria-expanded="<?=$active ? 'true' : 'false'?>" aria-label="<?=$active ? '收起子菜单' : '展开子菜单'?>"><span aria-hidden="true">&#9662;</span></button>
+                <div class="admin-submenu" id="<?=e($groupId)?>"<?=$active ? '' : ' hidden'?>>
                     <?php foreach ($children as $childUrl => [$childLabel, $childIcon]): ?>
                         <a class="admin-link" href="<?=e($childUrl)?>"<?=$requestPath === $childUrl ? ' aria-current="page"' : ''?>><span class="admin-menu-icon"><?=admin_navigation_icon($childIcon)?></span><?=e($childLabel)?></a>
                     <?php endforeach; ?>
                 </div>
+            </div>
             <?php endif; ?>
         <?php endforeach; ?>
         <?=$showAdminSlots ? extension_slot('admin.navigation', $adminExtensionView) : extension_render_links('admin.navigation', $user)?>
@@ -449,15 +453,7 @@ $cards = [
     '公开回复' => (int)$stats['replies'],
     '待审扩展' => (int)$stats['pending_extensions'],
 ];
-$opcacheStatus = function_exists('opcache_get_status') ? @opcache_get_status(false) : false;
-$opcacheOn = is_array($opcacheStatus) && !empty($opcacheStatus['opcache_enabled']);
-$apcuOn = function_exists('apcu_enabled') && apcu_enabled();
-$redisOn = (string)getenv('LITEBBS_REDIS_HOST') !== '';
-$accelerationReady = $opcacheOn && ($apcuOn || $redisOn);
-$health = '<section class="dashboard-section"><div class="dashboard-section-heading"><h2>性能状态</h2><a href="/admin/scanner">打开加速检查</a></div>'
-    .'<p class="admin-intro">OPcache '.($opcacheOn ? '已启用' : '未启用').' · APCu '.($apcuOn ? '已启用' : '未启用').' · 共享缓存 '.($redisOn ? 'Redis' : ($apcuOn ? 'APCu + 文件' : '文件')).'。'
-    .($accelerationReady ? '运行环境已达毫秒级，详细指标与验证命令见加速检查。' : '存在影响毫秒级的配置项，请打开加速检查查看原因与修复方法。').'</p></section>';
-$body = $health.'<section class="dashboard-stats">';
+$body = '<section class="dashboard-stats">';
 foreach ($cards as $label => $value) $body .= '<div class="dashboard-stat"><span>'.e($label).'</span><strong>'.number_format($value).'</strong></div>';
 $body .= '</section><section class="dashboard-section"><div class="dashboard-section-heading"><h2>最近主题</h2><a href="/admin/content">查看内容管理</a></div>';
 if (!$recent) $body .= '<p class="admin-intro">目前还没有主题。请先在前台发布主题，或前往分区管理确认至少有一个可见分区。</p>';
@@ -1527,22 +1523,21 @@ if ($path === '/admin/users') {
     $flash = '';
     if (($request->query['deleted'] ?? '') !== '' && is_string($request->query['deleted'])) $flash = '<p class="admin-flash" data-state="success" role="status">用户已删除，历史发言已归属为“已注销用户”。</p>';
     elseif (($request->query['updated'] ?? '') !== '' && is_string($request->query['updated'])) $flash = '<p class="admin-flash" data-state="success" role="status">用户资料已更新。</p>';
-    $body = $flash.'<div class="admin-list-toolbar"><p>修改资料、角色、状态或开发者权限后，该用户需要重新登录。删除用户会清除个人数据，历史发言保留为“已注销用户”。</p><span>显示 '.count($users).' 位用户</span></div>'
-        .'<table class="admin-records admin-user-list" role="table" aria-label="用户列表"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">用户名</th><th scope="col" role="columnheader">电子邮箱</th><th scope="col" role="columnheader">积分</th><th scope="col" role="columnheader">账户权限</th><th scope="col" role="columnheader">操作</th></tr></thead><tbody role="rowgroup">';
+    $body = $flash.'<div class="admin-list-toolbar"><p>通过“编辑”调整资料、角色与状态；删除会清除个人数据，历史发言保留为“已注销用户”。</p><span>显示 '.count($users).' 位用户</span></div>'
+        .'<div class="admin-table-scroll"><table class="admin-records admin-user-list" role="table" aria-label="用户列表"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">用户名</th><th scope="col" role="columnheader">电子邮箱</th><th scope="col" role="columnheader">积分</th><th scope="col" role="columnheader">账户权限</th><th scope="col" role="columnheader">操作</th></tr></thead><tbody role="rowgroup">';
     if (!$users) $body .= '<tr role="row"><td role="cell" colspan="5" class="admin-record-empty">目前还没有注册用户。</td></tr>';
     foreach ($users as $row) {
         $id = (int)$row['id'];
         $self = $id === (int)$actor['id'];
-        $body .= '<tr role="row"><th scope="row" role="rowheader"><div class="admin-user-identity"><span class="admin-user-avatar" aria-hidden="true">'.e(strtoupper(text_slice((string)$row['username'], 0, 1))).'</span><div><a class="admin-record-title" href="/u/'.rawurlencode((string)$row['username']).'">'.e($row['username']).'</a><span class="admin-record-meta">#'.$id.($self ? ' · 当前账户' : '').'</span></div></div></th>'
-            .'<td role="cell" class="admin-user-email">'.e($row['email']).'</td><td role="cell" class="admin-user-points"><span class="admin-mobile-label">积分 </span>'.(int)$row['points'].'</td><td role="cell" class="admin-user-access">';
-        if ($self) {
-            $body .= '<span class="admin-record-state is-blue">管理员</span><span class="admin-record-state">正常</span>'.((int)$row['is_developer'] === 1 ? '<span class="admin-record-state">开发者</span>' : '');
-        } else {
-            $body .= '<form class="admin-user-form" method="post" aria-label="编辑用户 '.e($row['username']).'"><input type="hidden" name="csrf" value="'.e(csrf()).'"><input type="hidden" name="id" value="'.$id.'"><label>角色<select class="admin-control" name="role">';
-            foreach ($roles as $role => $label) $body .= '<option value="'.$role.'"'.($row['role'] === $role ? ' selected' : '').'>'.$label.'</option>';
-            $body .= '</select></label><label>状态<select class="admin-control" name="status"><option value="active"'.($row['status'] === 'active' ? ' selected' : '').'>正常</option><option value="disabled"'.($row['status'] !== 'active' ? ' selected' : '').'>停用</option></select></label><label class="admin-user-developer"><input type="checkbox" name="is_developer" value="1"'.((int)$row['is_developer'] === 1 ? ' checked' : '').'>开发者</label><button class="admin-secondary" type="submit">保存</button></form>';
-        }
-        $body .= '</td><td role="cell" class="admin-user-actions">';
+        $roleLabel = $roles[$row['role']] ?? '成员';
+        $stateBadges = '<span class="admin-record-state'.($row['role'] === 'admin' ? ' is-blue' : '').'">'.$roleLabel.'</span>'
+            .($row['status'] === 'active' ? '<span class="admin-record-state">正常</span>' : '<span class="admin-record-state is-off">已停用</span>')
+            .((int)$row['is_developer'] === 1 ? '<span class="admin-record-state">开发者</span>' : '');
+        $body .= '<tr role="row"><th scope="row" role="rowheader"><div class="admin-user-identity"><span class="admin-user-avatar" aria-hidden="true">'.e(strtoupper(text_slice((string)$row['username'], 0, 1))).'</span><div class="admin-user-name"><a class="admin-record-title" href="/u/'.rawurlencode((string)$row['username']).'">'.e($row['username']).'</a><span class="admin-record-meta">#'.$id.($self ? ' · 当前账户' : '').'</span></div></div></th>'
+            .'<td role="cell" class="admin-user-email" title="'.e($row['email']).'"><span class="admin-mobile-label">邮箱 </span>'.e($row['email']).'</td>'
+            .'<td role="cell" class="admin-user-points"><span class="admin-mobile-label">积分 </span>'.(int)$row['points'].'</td>'
+            .'<td role="cell" class="admin-user-access">'.$stateBadges.'</td>'
+            .'<td role="cell" class="admin-user-actions">';
         if ($self) {
             $body .= '<span class="admin-record-meta">当前账户</span>';
         } else {
@@ -1550,7 +1545,7 @@ if ($path === '/admin/users') {
         }
         $body .= '</td></tr>';
     }
-    $body .= '</tbody></table>';
+    $body .= '</tbody></table></div>';
     admin_page('用户管理', $body);
     return;
 }
