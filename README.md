@@ -1,15 +1,9 @@
 
 LiteBBS是一个轻量 博客/论坛程序，提供主题与回复、分区管理、内容审核、审计日志、主题和插件扩展能力。
 
-LiteBLOG仓库合并公告，以后统一使用这个仓库  https://github.com/Lfreepayzz/LiteBBS
-
-
 ## 演示
 
 [论坛演示地址](https://bolgk.eu.org/)
-
-[博客演示地址](https://forum.lxi.be/)
-
 
 ## 优点
 - 体积极小，极致轻量化：源码仅  100KB左右，没有大量冗余代码、臃肿依赖包，
