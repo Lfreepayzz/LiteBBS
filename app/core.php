@@ -5093,7 +5093,7 @@ function register_application_routes(\LiteBBS\Framework\Router $router): void
     });
     $router->add(['GET', 'POST'], '~^/admin/(?:themes|plugins)$~', $backend);
     $router->add(['GET', 'POST'], '~^/admin/scanner$~', $backend);
-    $router->add(['GET', 'POST'], '~^/admin/(?:users|settings|content)$~', $backend);
+    $router->add(['GET', 'POST'], '~^/admin/(?:users|users/edit|settings|content)$~', $backend);
     $router->add(['GET', 'POST'], '~^/admin/reports$~', $backend);
     $router->add(['GET', 'POST'], '~^/admin/audit$~', $backend);
     $router->add(['GET', 'POST'], '~^/messages$~', $handler('messages.php', 'handle_messages'));

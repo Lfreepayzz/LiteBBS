@@ -7,7 +7,15 @@
 .admin-records tbody tr:nth-child(odd) { background: var(--soft); }
 .admin-records tbody tr + tr { border-top: 1px solid #dcdcde; }
 .admin-topic-list th:first-child { width: 65%; }
-.admin-user-list th:last-child { width: 39%; }
+.admin-user-list th:nth-last-child(2) { width: 39%; }
+.admin-user-list th:last-child { width: 128px; }
+.admin-flash { margin: 0 0 12px; padding: 9px 12px; border-left: 3px solid var(--accent); background: var(--soft); color: var(--fg); font-size: 13px; }
+.admin-user-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.admin-user-actions form { margin: 0; }
+.admin-content .admin-user-actions .admin-secondary, .admin-content .admin-user-actions button { min-height: 30px; padding: 4px 9px; text-decoration: none; }
+.admin-content .admin-user-actions .admin-secondary { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 4px; background: var(--soft); color: var(--link); font-size: 12px; }
+.admin-content .admin-user-actions .admin-secondary:hover { border-color: var(--accent); color: var(--link); }
+.admin-content .admin-user-actions button.is-danger { border-color: #d9b6b2; color: #b32d2e; }
 .admin-record-title { color: var(--link); font-weight: 650; }
 .admin-record-title:hover { text-decoration: underline; }
 .admin-record-meta, .admin-record-empty { color: var(--muted); font-size: 13px; }
@@ -34,10 +42,11 @@
     .admin-records, .admin-records tbody { display: block; }
     .admin-records thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .admin-records tbody tr { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 12px; }
-    .admin-records tbody th:first-child, .admin-record-empty, .admin-user-access { width: 100%; }
+    .admin-records tbody th:first-child, .admin-record-empty, .admin-user-access, .admin-user-actions { width: 100%; }
     .admin-records tbody :is(th, td) { padding: 3px 0; }
-    .admin-records tbody .admin-user-access { padding-top: 8px; }
+    .admin-records tbody .admin-user-access, .admin-records tbody .admin-user-actions { padding-top: 8px; }
     .admin-mobile-label { display: inline; }
     .admin-content .admin-record-actions button { min-height: 36px; }
+    .admin-content .admin-user-actions .admin-secondary, .admin-content .admin-user-actions button { min-height: 38px; }
     .admin-user-form .admin-control, .admin-user-form .admin-user-developer, .admin-content .admin-user-form .admin-secondary { min-height: 40px; }
 }

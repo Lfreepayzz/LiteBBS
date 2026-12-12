@@ -381,6 +381,7 @@ function extension_hook_registry(): array
             'report.reviewed'=>['version'=>1,'strict'=>true,'async'=>true,'fields'=>['report_id'=>'int','target_type'=>'string','target_id'=>'int','status'=>'string','actor_id'=>'int']],
             'user.registered'=>['version'=>1,'strict'=>true,'async'=>true,'fields'=>['user_id'=>'int']],
             'user.updated'=>['version'=>1,'strict'=>true,'async'=>true,'fields'=>['user_id'=>'int','actor_id'=>'int','role'=>'string','status'=>'string','is_developer'=>'int']],
+            'user.deleted'=>['version'=>1,'strict'=>true,'async'=>true,'fields'=>['user_id'=>'int','actor_id'=>'int','username'=>'string']],
             'user.profile.updated'=>['version'=>1,'strict'=>true,'async'=>true,'fields'=>['user_id'=>'int']],
             'user.avatar.updated'=>['version'=>1,'strict'=>true,'async'=>true,'fields'=>['user_id'=>'int']],
             'user.blocked'=>['version'=>1,'strict'=>true,'async'=>true,'fields'=>['actor_id'=>'int','user_id'=>'int']],
