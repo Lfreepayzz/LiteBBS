@@ -1,0 +1,681 @@
+/* default home, based on the upstream homepage, category bar and home-top styles. */
+body.default #home_top {
+  width: 100%;
+  max-width: var(--default-width);
+  margin-inline: auto;
+  /* The category bar that used to sit under the strip is gone, so the strip
+     now owns the gap before the first post card. */
+  padding: 1rem var(--default-gutter) 0;
+  margin-bottom: 1rem;
+}
+
+/* Home services bar: an orbit badge, a two-tier heading (kicker + gradient
+   title) and four service pills. Only transforms and opacity animate, and no
+   image assets are used, so the strip stays inexpensive to paint. */
+body.default #home_top .cmx-marquee {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .7rem 1rem;
+  min-width: 0;
+  padding: .82rem .95rem .82rem .85rem;
+  border: 1px solid color-mix(in srgb, var(--default-main) 18%, var(--default-card-border));
+  border-radius: calc(var(--default-radius) + 6px);
+  background:
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--default-main) 40%, transparent) 50%, transparent) 0 0 / 100% 1px no-repeat,
+    radial-gradient(90% 220% at 0% 0%, color-mix(in srgb, var(--default-main) 10%, transparent), transparent 56%),
+    radial-gradient(70% 180% at 100% 0%, color-mix(in srgb, #2bc48a 6%, transparent), transparent 62%),
+    radial-gradient(circle, color-mix(in srgb, var(--default-main) 6%, transparent) 0 .9px, transparent .9px) 0 0 / 18px 18px,
+    linear-gradient(180deg, var(--default-card-bg), color-mix(in srgb, var(--default-main) 4%, var(--default-card-bg)));
+  box-shadow: var(--default-shadow-border), 0 14px 30px -26px color-mix(in srgb, var(--default-main) 60%, transparent), inset 0 1px 0 color-mix(in srgb, #fff 40%, transparent);
+  overflow: hidden;
+  transition: border-color .3s, box-shadow .3s;
+}
+/* Corner brackets echo the sidebar identity card, so the strip belongs to the
+   same "instrument panel" family instead of floating on its own. */
+body.default #home_top .cmx-marquee::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+  opacity: .5;
+  background:
+    linear-gradient(var(--default-main), var(--default-main)) left top / 14px 1px,
+    linear-gradient(var(--default-main), var(--default-main)) left top / 1px 14px,
+    linear-gradient(var(--default-main), var(--default-main)) right top / 14px 1px,
+    linear-gradient(var(--default-main), var(--default-main)) right top / 1px 14px,
+    linear-gradient(var(--default-main), var(--default-main)) left bottom / 14px 1px,
+    linear-gradient(var(--default-main), var(--default-main)) left bottom / 1px 14px,
+    linear-gradient(var(--default-main), var(--default-main)) right bottom / 14px 1px,
+    linear-gradient(var(--default-main), var(--default-main)) right bottom / 1px 14px;
+  background-repeat: no-repeat;
+}
+body.default #home_top .cmx-marquee > :where(.cmx-orbit-mini, .cmx-marquee-head, .cmx-service-list) {
+  position: relative;
+  z-index: 1;
+}
+body.default #home_top .cmx-marquee-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(102deg, transparent 38%, rgb(255 255 255 / .22) 50%, transparent 62%);
+  transform: translateX(-100%);
+  animation: cmx-bar-sheen 8s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+html[data-theme="dark"] body.default #home_top .cmx-marquee-sheen {
+  background: linear-gradient(102deg, transparent 38%, color-mix(in srgb, var(--default-main) 22%, transparent) 50%, transparent 62%);
+}
+@keyframes cmx-bar-sheen {
+  0% { transform: translateX(-100%); }
+  45%, 100% { transform: translateX(100%); }
+}
+
+/* Two-tier heading: an uppercase kicker with a pulsing status dot and the
+   gradient "hard productivity" title. */
+body.default #home_top .cmx-marquee-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding-right: 1.05rem;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--default-main) 34%, transparent), transparent) right center / 1px 72% no-repeat;
+}
+body.default #home_top .cmx-marquee-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: color-mix(in srgb, var(--default-main) 55%, var(--default-secondtext));
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+body.default #home_top .cmx-marquee-kicker i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--default-main);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--default-main) 18%, transparent);
+  animation: cmx-dot-pulse 2.6s ease-in-out infinite;
+}
+@keyframes cmx-dot-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .55; transform: scale(.8); }
+}
+body.default #home_top .cmx-marquee-title {
+  font-size: 1.14rem;
+  font-weight: 800;
+  letter-spacing: .015em;
+  line-height: 1.3;
+  white-space: nowrap;
+  background: linear-gradient(96deg, var(--default-main) 10%, #22a8e6 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Service tiles: an evenly distributed segmented row. The theme colour drives
+   icon tint, underline and hover accents so the strip stays on one palette. */
+body.default #home_top .cmx-service-list {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+body.default #home_top .cmx-service-list li {
+  --cmx-service: var(--default-main);
+  position: relative;
+  flex: 1 1 112px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .52rem;
+  min-width: 0;
+  height: 40px;
+  padding: 0 .8rem 0 .55rem;
+  border: 1px solid color-mix(in srgb, var(--default-main) 14%, var(--default-card-border));
+  border-radius: 12px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--default-card-bg) 55%, var(--default-secondbg)), color-mix(in srgb, var(--default-secondbg) 45%, var(--default-card-bg)));
+  color: var(--default-fontcolor);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: transform .25s, border-color .25s, box-shadow .25s, color .25s;
+}
+body.default #home_top .cmx-service-list li::after {
+  content: "";
+  position: absolute;
+  inset: auto 16% 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(90deg, transparent, var(--cmx-service), transparent);
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity .25s, transform .25s;
+}
+body.default #home_top .cmx-service-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid color-mix(in srgb, var(--cmx-service) 24%, transparent);
+  border-radius: 9px;
+  background-image: linear-gradient(145deg, color-mix(in srgb, var(--cmx-service) 14%, var(--default-card-bg)), color-mix(in srgb, var(--cmx-service) 4%, var(--default-card-bg)));
+  color: var(--cmx-service);
+  transition: transform .25s, background .25s, color .25s, border-color .25s;
+}
+body.default #home_top .cmx-service-icon svg { width: 15px; height: 15px; }
+body.default #home_top .cmx-service-list li:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--cmx-service) 45%, var(--default-card-border));
+  box-shadow: 0 10px 18px -14px color-mix(in srgb, var(--cmx-service) 80%, transparent);
+  color: var(--cmx-service);
+}
+body.default #home_top .cmx-service-list li:hover::after { opacity: 1; transform: translateY(0); }
+body.default #home_top .cmx-service-list li:hover .cmx-service-icon {
+  border-color: color-mix(in srgb, var(--cmx-service) 42%, transparent);
+  background-image: linear-gradient(145deg, color-mix(in srgb, var(--cmx-service) 22%, var(--default-card-bg)), color-mix(in srgb, var(--cmx-service) 8%, var(--default-card-bg)));
+}
+
+/* Tiny orbit badge: four colored dots circle a "PRO" core, pausing on hover. */
+body.default #home_top .cmx-orbit-mini {
+  --cmx-mini-radius: 18px;
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+body.default #home_top .cmx-orbit-mini::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px dashed color-mix(in srgb, var(--default-main) 34%, transparent);
+  border-radius: 50%;
+  animation: cmx-orbit-spin 26s linear infinite;
+}
+body.default #home_top .cmx-orbit-mini-core {
+  position: absolute;
+  inset: 11px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--default-main) 80%, #fff), var(--default-main));
+  box-shadow: 0 8px 16px -10px color-mix(in srgb, var(--default-main) 85%, transparent);
+  color: var(--default-on-main);
+  font-size: .54rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+body.default #home_top .cmx-orbit-mini-ring { position: absolute; inset: 0; animation: cmx-orbit-spin 16s linear infinite; will-change: transform; }
+body.default #home_top .cmx-orbit-mini-ring i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+}
+body.default #home_top .cmx-orbit-mini-ring i:nth-child(1) { background: #3f8cff; transform: rotate(0deg) translateY(calc(-1 * var(--cmx-mini-radius))); }
+body.default #home_top .cmx-orbit-mini-ring i:nth-child(2) { background: #22a8e6; transform: rotate(90deg) translateY(calc(-1 * var(--cmx-mini-radius))); }
+body.default #home_top .cmx-orbit-mini-ring i:nth-child(3) { background: #2fbf8f; transform: rotate(180deg) translateY(calc(-1 * var(--cmx-mini-radius))); }
+body.default #home_top .cmx-orbit-mini-ring i:nth-child(4) { background: #7a8cff; transform: rotate(270deg) translateY(calc(-1 * var(--cmx-mini-radius))); }
+body.default #home_top .cmx-marquee:hover .cmx-orbit-mini-ring,
+body.default #home_top .cmx-marquee:hover .cmx-orbit-mini::before { animation-play-state: paused; }
+@keyframes cmx-orbit-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  body.default #home_top .cmx-marquee-sheen,
+  body.default #home_top .cmx-marquee-kicker i,
+  body.default #home_top .cmx-orbit-mini-ring,
+  body.default #home_top .cmx-orbit-mini::before { animation: none; }
+  body.default #home_top .cmx-marquee-sheen { display: none; }
+}
+
+body.default #recent-posts { min-width: 0; }
+body.default #recent-posts :where(.topic-index-nav, .home-heading) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-height: 50px;
+  margin: 0 0 1rem;
+  padding: 6px 12px;
+  border: var(--style-border);
+  border-radius: var(--default-radius);
+  background: var(--default-card-bg);
+  transition: border-color .3s;
+}
+body.default #recent-posts :where(.topic-index-nav, .home-heading):hover { border-color: var(--default-main); }
+body.default #recent-posts .home-heading { justify-content: space-between; }
+body.default #recent-posts .home-heading > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+body.default #recent-posts .home-heading h1 { margin: 0; font-size: 1.25rem; line-height: 1.4; }
+body.default #recent-posts .home-heading span { color: var(--default-secondtext); font-size: .8rem; }
+body.default #recent-posts .topic-index-nav :where(a:not(.feed-create), button) {
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.default #recent-posts .topic-index-nav :where(a:not(.feed-create), button):is(:hover, .active, .is-active, [aria-current]:not([aria-current="false"]), [aria-pressed="true"]) {
+  background: var(--default-main);
+  color: var(--default-on-main);
+}
+body.default #recent-posts :where(.topic-grid, .topic-list, .topic-feed) { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+body.default :is(#recent-posts, .default-main) .topic-feed-item,
+body.default #recent-posts .recent-post-item {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: var(--style-border);
+  border-radius: 10px;
+  background: var(--default-card-bg);
+  transition: border-color .3s, box-shadow .3s;
+}
+body.default :is(#recent-posts, .default-main) .topic-feed-item:is(:hover, :focus-within),
+body.default #recent-posts .recent-post-item:is(:hover, :focus-within) {
+  border-color: var(--default-main);
+  box-shadow: var(--default-shadow-main);
+}
+
+/* Category page hero (replaces the core eyebrow + h1 + description trio). */
+body.default .cmx-cat-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 1rem;
+  padding: 16px 20px;
+  border: 1px solid color-mix(in srgb, var(--default-main) 16%, var(--default-card-border));
+  border-radius: var(--default-radius);
+  color: var(--default-fontcolor);
+  background:
+    radial-gradient(120% 150% at 100% 0%, color-mix(in srgb, var(--default-main) 12%, transparent), transparent 58%),
+    linear-gradient(115deg, color-mix(in srgb, var(--default-main) 8%, var(--default-card-bg)), var(--default-card-bg) 60%);
+}
+body.default .cmx-cat-text { position: relative; min-width: 0; }
+body.default .cmx-cat-kicker { font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--default-main); }
+body.default .cmx-cat-text h1 { margin: 2px 0 3px; font-size: 22px; line-height: 1.3; font-weight: 800; color: inherit; }
+body.default .cmx-cat-text p { margin: 0; color: var(--default-secondtext); font-size: 13px; line-height: 1.5; }
+@media (max-width: 760px) {
+  body.default .cmx-cat-hero { padding: 14px 16px; }
+  body.default .cmx-cat-text h1 { font-size: 19px; }
+}
+
+/* Left gradient thumb: category pill top-left, chat glyph centered,
+   soft light sweep for depth. No post image. */
+body.default #recent-posts .feed-thumb {
+  position: relative;
+  display: block;
+  flex: 0 0 98px;
+  min-height: 82px;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  isolation: isolate;
+}
+body.default #recent-posts .feed-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 75% at 84% 6%, rgba(255, 255, 255, .13), transparent 58%),
+    radial-gradient(120% 95% at 6% 100%, rgba(0, 0, 0, .07), transparent 55%);
+}
+body.default #recent-posts .feed-thumb-cat {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  max-width: calc(100% - 16px);
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: rgba(255, 255, 255, .95);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: .01em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.default #recent-posts .feed-thumb-icon {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 36px;
+  height: 36px;
+  opacity: .6;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .1), rgba(255, 255, 255, 0) 66%);
+  transform: translateX(-50%);
+  transition: opacity .3s ease, transform .3s ease;
+}
+body.default #recent-posts .recent-post-item:is(:hover, :focus-within) .feed-thumb-icon {
+  opacity: .85;
+  transform: translateX(-50%) translateY(-1px);
+}
+body.default #recent-posts .feed-thumb-icon path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.default #recent-posts .feed-thumb.is-hue-0 { background: linear-gradient(135deg, #5b8cff, #7fb2ff); }
+body.default #recent-posts .feed-thumb.is-hue-1 { background: linear-gradient(135deg, #8b5cf6, #d77bfa); }
+body.default #recent-posts .feed-thumb.is-hue-2 { background: linear-gradient(135deg, #ff7a59, #ffb199); }
+body.default #recent-posts .feed-thumb.is-hue-3 { background: linear-gradient(135deg, #12b886, #63e6be); }
+body.default #recent-posts .feed-thumb.is-hue-4 { background: linear-gradient(135deg, #f06595, #faa2c1); }
+body.default #recent-posts .feed-thumb.is-hue-5 { background: linear-gradient(135deg, #4dabf7, #99e9f2); }
+body.default #recent-posts .feed-thumb.is-hue-6 { background: linear-gradient(135deg, #fab005, #ffe066); }
+html[data-theme="dark"] body.default #recent-posts .feed-thumb.is-hue-6 { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+body.default #recent-posts .feed-thumb.is-hue-7 { background: linear-gradient(135deg, #7048e8, #9775fa); }
+/* Deep saturated gradients keep the white thumb glyph readable while the
+   feed still reads as a lively, colorful grid rather than gray blocks. */
+html[data-theme="dark"] body.default #recent-posts .feed-thumb.is-hue-0 { background: linear-gradient(135deg, #0891b2, #22d3ee); }
+html[data-theme="dark"] body.default #recent-posts .feed-thumb.is-hue-1 { background: linear-gradient(135deg, #4338ca, #818cf8); }
+html[data-theme="dark"] body.default #recent-posts .feed-thumb.is-hue-2 { background: linear-gradient(135deg, #b91c1c, #ef4444); }
+html[data-theme="dark"] body.default #recent-posts .feed-thumb.is-hue-3 { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+html[data-theme="dark"] body.default #recent-posts .feed-thumb.is-hue-4 { background: linear-gradient(135deg, #9a3412, #ea580c); }
+html[data-theme="dark"] body.default #recent-posts .feed-thumb.is-hue-5 { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+html[data-theme="dark"] body.default #recent-posts .feed-thumb.is-hue-7 { background: linear-gradient(135deg, #4338ca, #818cf8); }
+
+body.default #recent-posts .recent-post-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 82px;
+  padding: 8px 14px;
+}
+body.default #recent-posts .article-title {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--default-fontcolor);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+body.default #recent-posts .recent-post-item:is(:hover, :focus-within) .article-title { color: var(--default-main); }
+body.default #recent-posts .article-meta-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px 10px;
+  margin: 0;
+  color: var(--default-secondtext);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+body.default #recent-posts .article-meta-wrap .feed-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--default-main-op);
+  color: var(--default-main);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+body.default #recent-posts .article-meta-wrap :where(.topic-author, .topic-views, .topic-created, .topic-reply-author, .topic-activity, .topic-replied, .topic-list-extra) {
+  color: var(--default-secondtext);
+  white-space: nowrap;
+}
+body.default #recent-posts .article-meta-wrap .topic-author { font-weight: 500; }
+body.default #recent-posts .article-meta-wrap .topic-views i { display: none; }
+body.default #recent-posts .article-meta-wrap .topic-pinned {
+  margin: 0;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: rgba(171, 72, 35, .12);
+  color: #ab4823;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+html[data-theme="dark"] body.default #recent-posts .article-meta-wrap .topic-pinned { color: #ffae8e; }
+body.default #recent-posts .recent-post-item > .topic-replies {
+  display: flex;
+  flex: 0 0 86px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--default-border);
+  border-radius: 0;
+  background: none;
+  color: var(--default-secondtext);
+  font-size: 11px;
+  line-height: 1.4;
+  transition: color .3s;
+}
+body.default #recent-posts .recent-post-item > .topic-replies strong {
+  color: var(--default-fontcolor);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+body.default #recent-posts .recent-post-item > .topic-replies:hover { color: var(--default-main); }
+body.default #recent-posts .recent-post-item > .topic-replies:hover strong { color: var(--default-main); }
+/* Whole-card navigation: a transparent overlay link covers the card; the
+   category/author/replies links stay above it and keep their own targets. */
+body.default #recent-posts .recent-post-item { position: relative; }
+body.default #recent-posts .feed-card-hit { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; border-radius: inherit; }
+body.default #recent-posts .recent-post-item :where(.topic-author, .topic-reply-author, .topic-replies) { position: relative; z-index: 2; }
+body.default #recent-posts .topic-empty { grid-column: 1 / -1; padding: 2rem; border: var(--style-border); border-radius: var(--default-radius); background: var(--default-card-bg); }
+
+/* The home index no longer renders the horizontal category bar, so the core
+   "讨论" heading and its 发布主题 button are hidden and the feed starts right
+   after the service strip. Category pages keep their own heading. */
+body.default #recent-posts.is-home-feed > .home-heading { display: none; }
+
+@media (max-width: 768px) {
+  body.default #home_top { padding-top: .75rem; }
+  /* Phones/tablets: replace the single flex row with a two-row grid so the
+     badge and heading share the first row and the service tiles get a full
+     width row of their own instead of being squeezed beside the title. */
+  body.default #home_top .cmx-marquee {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: .65rem .7rem;
+    padding: .7rem .8rem;
+    border-radius: 14px;
+  }
+  body.default #home_top .cmx-marquee-sheen { display: none; }
+  body.default #home_top .cmx-orbit-mini { width: 40px; height: 40px; --cmx-mini-radius: 15px; }
+  body.default #home_top .cmx-orbit-mini-core { inset: 10px; font-size: .46rem; }
+  body.default #home_top .cmx-marquee-head { padding-right: 0; border-right: 0; background: none; }
+  body.default #home_top .cmx-marquee-kicker { font-size: .6rem; letter-spacing: .14em; }
+  body.default #home_top .cmx-marquee-title { font-size: 1rem; }
+  /* An explicit column count keeps the row balanced — four per row on a
+     tablet, an even 2×2 on a phone — instead of leaving one tile stranded
+     and stretched on the second line. */
+  body.default #home_top .cmx-service-list {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .4rem;
+  }
+  body.default #home_top .cmx-service-list li {
+    flex: none;
+    height: 36px;
+    padding: 0 .45rem;
+    border-radius: 9px;
+    font-size: .76rem;
+  }
+  body.default #recent-posts .feed-thumb { flex-basis: 64px; min-height: 70px; }
+  body.default #recent-posts .feed-thumb-cat { top: 6px; left: 6px; font-size: 9px; }
+  body.default #recent-posts .feed-thumb-icon { left: 50%; bottom: 6px; width: 26px; height: 26px; }
+  body.default #recent-posts .recent-post-info { min-height: 70px; padding: 6px 9px; gap: 3px; }
+  body.default #recent-posts .article-title { font-size: 14px; }
+  body.default #recent-posts .article-meta-wrap { gap: 2px 6px; font-size: 11px; }
+  /* Keep the meta line on one row on phones: the right column already shows
+     the reply count, so the "last reply by / 回复 / time" trio is dropped. */
+  body.default #recent-posts .article-meta-wrap :where(.topic-reply-author, .topic-activity, .topic-replied) { display: none; }
+  body.default #recent-posts .article-meta-wrap .topic-author { max-width: 46%; overflow: hidden; text-overflow: ellipsis; }
+  body.default #recent-posts .recent-post-item > .topic-replies { flex-basis: 58px; }
+  body.default #recent-posts .recent-post-item > .topic-replies strong { font-size: 16px; }
+}
+/* Phones keep the whole strip on a single line: the orbit badge (pure
+   decoration) steps out, the heading becomes a compact two-tier label with a
+   divider, and the four services share the remaining width as small tiles. */
+@media (max-width: 600px) {
+  body.default #home_top .cmx-marquee {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: .55rem;
+    padding: .8rem .7rem;
+    border-radius: 12px;
+  }
+  body.default #home_top .cmx-orbit-mini { display: none; }
+  body.default #home_top .cmx-marquee-head {
+    flex: none;
+    gap: 1px;
+    padding-right: .55rem;
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--default-main) 34%, transparent), transparent) right center / 1px 72% no-repeat;
+  }
+  body.default #home_top .cmx-marquee-kicker { gap: .25rem; font-size: .54rem; letter-spacing: .08em; }
+  body.default #home_top .cmx-marquee-kicker i { width: 4px; height: 4px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--default-main) 20%, transparent); }
+  body.default #home_top .cmx-marquee-title { font-size: .84rem; }
+  body.default #home_top .cmx-service-list {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    gap: 3px;
+    min-width: 0;
+  }
+  body.default #home_top .cmx-service-list li {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 34px;
+    padding: 0 3px;
+    gap: 3px;
+    border-radius: 10px;
+    font-size: .64rem;
+    letter-spacing: 0;
+  }
+  body.default #home_top .cmx-service-icon { width: 19px; height: 19px; border-radius: 6px; }
+  body.default #home_top .cmx-service-icon svg { width: 12px; height: 12px; }
+  body.default #home_top .cmx-service-name { overflow: hidden; text-overflow: ellipsis; }
+}
+/* Under ~420px the icon box steals the width the four labels need, so the
+   tiles fall back to text only — taller labels, nothing truncated. */
+@media (max-width: 420px) {
+  body.default #home_top .cmx-service-icon { display: none; }
+  body.default #home_top .cmx-service-list li { padding: 0 3px; font-size: .66rem; }
+}
+@media (max-width: 340px) {
+  body.default #home_top .cmx-service-list li { padding: 0 2px; font-size: .58rem; }
+}
+@media (max-width: 480px) {
+  body.default #recent-posts .article-meta-wrap .topic-views { display: none; }
+}
+/* Alternate card style: "封面图文卡片" (switched from Admin → 模板设置). */
+body.default #recent-posts .feed-cover > .topic-avatar { display: none; }
+body.default #recent-posts .feed-cover .post_cover {
+  position: relative;
+  display: block;
+  flex: 0 0 32%;
+  min-width: 0;
+  min-height: 172px;
+  overflow: hidden;
+  background: var(--default-secondbg);
+}
+body.default #recent-posts .feed-cover .post_cover > a { display: block; height: 100%; }
+body.default #recent-posts .feed-cover .post_cover img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter .3s, transform .45s;
+}
+body.default #recent-posts .feed-cover:hover .post_cover img { filter: brightness(.82); transform: scale(1.03); }
+body.default #recent-posts .feed-cover .post_cover img.cover-hue-1 { --cover-hue: 30deg; }
+body.default #recent-posts .feed-cover .post_cover img.cover-hue-2 { --cover-hue: 60deg; }
+body.default #recent-posts .feed-cover .post_cover img.cover-hue-3 { --cover-hue: 90deg; }
+body.default #recent-posts .feed-cover .post_cover img.cover-hue-4 { --cover-hue: 120deg; }
+body.default #recent-posts .feed-cover .post_cover img.cover-hue-5 { --cover-hue: 150deg; }
+body.default #recent-posts .feed-cover .post_cover img.cover-hue-6 { --cover-hue: 180deg; }
+body.default #recent-posts .feed-cover .post_cover img.cover-hue-7 { --cover-hue: 210deg; }
+body.default #recent-posts .feed-cover .post_cover img.cover-hue-8 { --cover-hue: 240deg; }
+body.default #recent-posts .feed-cover .post_cover img.cover-hue-9 { --cover-hue: 270deg; }
+body.default #recent-posts .feed-cover .post_cover img.cover-hue-10 { --cover-hue: 300deg; }
+body.default #recent-posts .feed-cover .post_cover img.cover-hue-11 { --cover-hue: 330deg; }
+body.default #recent-posts .feed-cover .post_cover img[class*="cover-hue-"] { filter: hue-rotate(var(--cover-hue, 0deg)); }
+body.default #recent-posts .feed-cover:hover .post_cover img[class*="cover-hue-"] { filter: hue-rotate(var(--cover-hue, 0deg)) brightness(.82); }
+body.default #recent-posts .feed-cover .recent-post-info { min-height: 150px; padding: 20px 32px; gap: .45rem; }
+body.default #recent-posts .feed-cover .article-title { font-size: 20px; }
+body.default #recent-posts .feed-cover .recent-post-info > .content {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: .25rem 0 .1rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--default-secondtext);
+  font-size: .85rem;
+  line-height: 1.55;
+}
+body.default #recent-posts .feed-cover .article-meta-wrap { justify-content: space-between; margin-top: .4rem; font-size: .85rem; }
+body.default #recent-posts .feed-cover .article-meta-wrap :where(.topic-author, .topic-views, .topic-reply-author, .topic-activity, .topic-replied) { display: none; }
+body.default #recent-posts .feed-cover .article-meta-wrap .topic-category { color: var(--default-main); font-weight: 600; }
+body.default #recent-posts .feed-cover .article-meta-wrap .topic-created { white-space: nowrap; }
+body.default #recent-posts .feed-cover .article-meta-wrap .topic-replies {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 0;
+  background: none;
+  color: var(--default-secondtext);
+  white-space: nowrap;
+}
+body.default #recent-posts .feed-cover .article-meta-wrap .topic-replies strong { color: var(--default-fontcolor); font-weight: 600; }
+body.default #recent-posts .feed-cover .article-meta-wrap .topic-replies:hover { color: var(--default-main); }
+@media (min-width: 1201px) {
+  body.default #recent-posts .topic-grid.feed-cover-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 768px) {
+  body.default #recent-posts .feed-cover { flex-direction: row; }
+  body.default #recent-posts .feed-cover > .post_cover { flex: 0 0 30%; width: 30%; height: auto; min-height: 0; }
+  body.default #recent-posts .feed-cover .recent-post-info { width: auto; min-height: 118px; padding: 12px 14px; gap: .3rem; }
+  body.default #recent-posts .feed-cover .article-title { font-size: 16px; line-height: 1.45; }
+  body.default #recent-posts .feed-cover .recent-post-info > .content { display: none; }
+  body.default #recent-posts .feed-cover .article-meta-wrap { font-size: .78rem; margin-top: .2rem; }
+}
+/* The services cube keeps spinning even under reduced motion (explicit
+   product requirement); only decorative transitions are toned down. */
+@media (prefers-reduced-motion: reduce) {
+  body.default #recent-posts * { transition-duration: 0s; }
+}

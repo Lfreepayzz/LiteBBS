@@ -1,0 +1,413 @@
+/* default post hero and article surfaces adapted to the core discussion markup. */
+body.default #page-header.post-bg { padding-top: 0; }
+/* The nav keeps the same card background as every other page; only its
+   position stays fixed over the masthead. */
+body.default #page-header.post-bg:not(.nav-fixed) #nav { position: fixed; }
+body.default #page-header.post-bg:not(.nav-fixed) #nav :is(.menus_item_child, .nav-popover) { color: var(--default-fontcolor); }
+body.default #page-header.post-bg #menus {
+  position: absolute;
+  left: 50%;
+  max-width: 50%;
+  transform: translateX(-50%);
+}
+body.default #page-header.post-bg #page-name {
+  display: block;
+  overflow: hidden;
+  max-width: 35.5rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+body.default #page-header.post-bg.nav-fixed #menus { display: grid; justify-items: center; }
+body.default #page-header.post-bg.nav-fixed #menus > * { grid-area: 1 / 1; min-width: 0; max-width: 100%; }
+body.default #page-header.post-bg.nav-fixed #menus .menus_items { visibility: hidden; }
+body.default #page-header.post-bg.nav-fixed :is(#menus:hover, #menus:focus-within) .menus_items { visibility: visible; }
+body.default #page-header.post-bg.nav-fixed #menus:hover:not(:focus-within) #page-name { opacity: 0; pointer-events: none; }
+body.default #page-header.post-bg.nav-fixed #menus:focus-within #page-name:not(:focus) { opacity: 0; pointer-events: none; }
+body.default #page-header.post-bg.nav-fixed #menus:has(#page-name:focus) .menus_items { opacity: 0; pointer-events: none; }
+
+body.default #post-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 20.5rem;
+  overflow: hidden;
+  /* Pale tech masthead shared with the home top bar: theme tint, faint dot
+     field, and a fade into the page colour so the masthead no longer reads as
+     a dark block dropped onto a light page. */
+  background:
+    radial-gradient(120% 90% at 10% -12%, color-mix(in srgb, var(--default-main, #425aef) 14%, transparent), transparent 56%),
+    radial-gradient(circle, color-mix(in srgb, var(--default-main, #425aef) 13%, transparent) 0 1.3px, transparent 2.5px) 22px 22px / 44px 44px,
+    linear-gradient(180deg, color-mix(in srgb, var(--default-main, #425aef) 6%, var(--default-background, #f7f9fe)), var(--default-background, #f7f9fe) 82%);
+  color: var(--default-fontcolor, #363636);
+}
+/* Dark mode banner: deep teal with an azure halo, still driven by the shared
+   tokens so chips, meta and buttons recolour with the rest of the page. */
+html[data-theme="dark"] body.default #post-hero {
+  background:
+    radial-gradient(120% 90% at 15% -10%, rgb(0 184 224 / 32%), transparent 55%),
+    radial-gradient(circle, rgb(255 255 255 / .18) 0 1.4px, transparent 2.6px) 22px 22px / 44px 44px,
+    linear-gradient(130deg, #0b1f2a 0%, #0d3d51 58%, #0f7089 100%);
+}
+body.default #post-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  max-width: var(--default-width);
+  margin-inline: auto;
+  padding: 2.5rem var(--default-gutter);
+}
+@media (min-width: 769px) and (max-width: 1400px) {
+  body.default #post-info { padding-inline: 3.5rem; }
+}
+body.default #post-info .post-title {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1rem 0 1.5rem;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--default-fontcolor, #363636);
+}
+/* HUD corner marks around the headline, echoing the sidebar card frame. */
+body.default #post-info .post-title::before,
+body.default #post-info .post-title::after {
+  content: "";
+  position: absolute;
+  inset: -9px -14px;
+  background-repeat: no-repeat;
+  opacity: .55;
+  pointer-events: none;
+}
+body.default #post-info .post-title::before {
+  background:
+    linear-gradient(var(--default-main, #425aef), var(--default-main, #425aef)) left top / 14px 2px,
+    linear-gradient(var(--default-main, #425aef), var(--default-main, #425aef)) left top / 2px 14px,
+    linear-gradient(var(--default-main, #425aef), var(--default-main, #425aef)) right top / 14px 2px,
+    linear-gradient(var(--default-main, #425aef), var(--default-main, #425aef)) right top / 2px 14px;
+  background-repeat: no-repeat;
+}
+body.default #post-info .post-title::after {
+  background:
+    linear-gradient(var(--default-main, #425aef), var(--default-main, #425aef)) left bottom / 14px 2px,
+    linear-gradient(var(--default-main, #425aef), var(--default-main, #425aef)) left bottom / 2px 14px,
+    linear-gradient(var(--default-main, #425aef), var(--default-main, #425aef)) right bottom / 14px 2px,
+    linear-gradient(var(--default-main, #425aef), var(--default-main, #425aef)) right bottom / 2px 14px;
+  background-repeat: no-repeat;
+}
+body.default #post-firstinfo { margin: 0 0 1.2rem; }
+body.default #post-firstinfo :is(.topic-category, .topic-state) {
+  padding: 0 .55rem;
+  border: 1px solid color-mix(in srgb, var(--default-main, #425aef) 18%, var(--default-card-border, #e3e8f7));
+  border-radius: 5px;
+  background: var(--default-card-bg, #fff);
+  color: var(--default-main, #425aef);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  line-height: 22px;
+}
+body.default #post-firstinfo .topic-state { color: var(--default-secondtext, #55555c); }
+body.default #post-firstinfo .topic-category::before { content: "# "; }
+body.default #post-info .topic-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1rem; }
+body.default #post-info .topic-tag {
+  padding: 2px 10px;
+  border: 1px solid color-mix(in srgb, var(--default-main, #425aef) 16%, var(--default-card-border, #e3e8f7));
+  border-radius: 999px;
+  background: var(--default-card-bg, #fff);
+  color: var(--default-main, #425aef);
+  font-size: .8rem;
+  line-height: 24px;
+}
+body.default #post-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  max-width: 100%;
+  color: var(--default-secondtext, #55555c);
+  font-size: .95em;
+}
+body.default #post-meta :is(.meta-firstline, .meta-secondline) { display: contents; }
+body.default #post-meta > :empty { display: none; }
+body.default #post-meta .topic-owner-avatar { color: var(--default-main, #425aef); background: var(--default-card-btn-bg, #edf0f7); }
+body.default #post-meta .topic-views { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+body.default #post-meta .topic-views i { position: relative; display: inline-block; width: 15px; height: 10px; border: 1.4px solid currentColor; border-radius: 50%; opacity: .7; }
+body.default #post-meta .topic-views i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: currentColor; }
+body.default #post-info a:hover { color: var(--default-main, #425aef); text-decoration: underline; }
+body.default #post-info a:focus-visible { outline-color: var(--default-main, #425aef); }
+body.default #post-info .topic-actions { margin: 0 0 .85rem; width: 100%; }
+body.default #post-info .topic-actions :where(.post-edit, button, summary) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 2px 10px;
+  border: 1px solid color-mix(in srgb, var(--default-main, #425aef) 16%, var(--default-card-border, #e3e8f7));
+  border-radius: 6px;
+  background: var(--default-card-bg, #fff);
+  color: var(--default-fontcolor, #363636);
+  font-size: .85rem;
+  letter-spacing: .03em;
+  cursor: pointer;
+  transition: background-color .16s ease, box-shadow .16s ease;
+}
+body.default #post-info .topic-actions :where(.post-edit, button, summary):hover { background: var(--default-card-btn-bg, #edf0f7); text-decoration: none; box-shadow: 0 0 14px var(--default-main-op); }
+body.default #post-info .topic-actions textarea { width: 100%; min-height: 5rem; padding: 8px; border: var(--style-border); border-radius: 8px; background: var(--default-card-bg); color: var(--default-fontcolor); resize: vertical; }
+body.default #post-hero .main-hero-waves-area { position: absolute; z-index: 5; right: 0; bottom: -1px; left: 0; pointer-events: none; }
+body.default #post-hero .waves-svg { display: block; width: 100%; height: 3.75rem; shape-rendering: geometricPrecision; }
+body.default #post-hero .parallax > use:nth-child(1) { fill: #dbe4f8; }
+body.default #post-hero .parallax > use:nth-child(2) { fill: #e9eefb; }
+/* The front wave is painted in the page colour, so the hero ends on a moving
+   wave crest instead of a straight seam. */
+body.default #post-hero .parallax > use:nth-child(3) { fill: var(--default-background); }
+html[data-theme="dark"] body.default #post-hero .parallax > use:nth-child(1) { fill: #1f6b7c; }
+html[data-theme="dark"] body.default #post-hero .parallax > use:nth-child(2) { fill: #195767; }
+/* Waves drift and bob through CSS transforms only, so the compositor moves
+   cached layers instead of re-rasterizing the SVG. */
+@keyframes cmx-post-wave-drift-a {
+  0%, 100% { transform: translate3d(-40px, 2px, 0); }
+  50% { transform: translate3d(40px, -2px, 0); }
+}
+@keyframes cmx-post-wave-drift-b {
+  0%, 100% { transform: translate3d(30px, -1.5px, 0); }
+  50% { transform: translate3d(-30px, 1.5px, 0); }
+}
+@keyframes cmx-post-wave-drift-c {
+  0%, 100% { transform: translate3d(-20px, 1.5px, 0); }
+  50% { transform: translate3d(20px, -1.5px, 0); }
+}
+body.default #post-hero .parallax > use:nth-child(1) { animation: cmx-post-wave-drift-a 16s cubic-bezier(.42, 0, .58, 1) -2s infinite; }
+body.default #post-hero .parallax > use:nth-child(2) { animation: cmx-post-wave-drift-b 11s cubic-bezier(.42, 0, .58, 1) -4s infinite; }
+body.default #post-hero .parallax > use:nth-child(3) { animation: cmx-post-wave-drift-c 7s cubic-bezier(.42, 0, .58, 1) -1s infinite; }
+body.default .default-main :where(.topic-page-heading, .topic-thread > .post, .reply-composer) {
+  padding: 2rem 2.5rem;
+  border: var(--style-border);
+  border-radius: var(--default-radius);
+  background: var(--default-card-bg);
+  box-shadow: var(--default-shadow-border);
+}
+body.default .default-main .topic-page-heading { margin-bottom: 12px; }
+body.default .topic-title-row, body.default .topic-heading-topline,
+body.default .topic-page-meta, body.default .reply-author, body.default .reply-author-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+body.default .topic-title-row h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.4; }
+body.default :where(.topic-page-meta, .reply-author-meta time) { color: var(--default-secondtext); font-size: .8rem; }
+body.default .default-main .topic-category { color: var(--default-main); font-weight: 700; }
+body.default .topic-state { padding: 1px 8px; border-radius: 6px; background: var(--default-card-btn-bg); font-size: .75rem; }
+body.default :where(.topic-owner-avatar, .reply-avatar) {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--default-main-op);
+  color: var(--default-main);
+  font-weight: 700;
+}
+body.default .reply-avatar { width: 40px; height: 40px; }
+body.default .reply-author-meta { min-width: 0; font-weight: 700; }
+body.default .topic-thread { display: grid; min-width: 0; gap: 12px; }
+body.default .topic-thread > .post { min-width: 0; }
+body.default .topic-thread > .post:target { outline: 2px solid var(--default-main); }
+body.default .default-main .topic-thread > .post-reply { padding: 1rem 1.25rem; }
+body.default .replies-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: .5rem 0 0;
+  font-size: 1.25rem;
+}
+body.default .replies-heading span { color: var(--default-secondtext); font-size: .8rem; }
+body.default .replies-heading::after { flex: 1; border-top: var(--style-border); content: ""; }
+body.default .reply-floor { margin-inline-start: auto; }
+body.default :where(.topic-actions, .post-tools, .reply-actions, .reply-composer-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 12px;
+}
+body.default :where(.topic-actions, .post-tools, .reply-author) form { margin: 0; }
+body.default .default-main :where(.topic-actions button, .post-tools button, .report-control summary, .post-edit, .post-delete button, .reply-floor, .reply-actions a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 2px 9px;
+  border: var(--style-border);
+  border-radius: 8px;
+  background: var(--default-secondbg);
+  color: var(--default-secondtext);
+  font-size: .8rem;
+  cursor: pointer;
+}
+body.default .default-main :where(.topic-actions button, .post-tools button, .report-control summary, .post-edit, .post-delete button, .reply-floor, .reply-actions a):hover {
+  border-color: var(--default-main);
+  color: var(--default-main);
+}
+body.default .report-control[open] form { display: grid; justify-items: start; gap: 6px; width: min(100%, 20rem); margin-block: 8px; }
+body.default .report-control[open] { flex-basis: 100%; }
+
+/* Badges (开放讨论 / # 程序中心) and the topic actions (编辑 / 收藏 / 订阅 / 举报)
+   share one line in the article hero, separated by a short gap. */
+body.default #post-info .cmx-post-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .5rem 1.6rem;
+  width: 100%;
+  margin: 0 0 1rem;
+}
+body.default #post-info .cmx-post-topline #post-firstinfo { margin: 0; }
+body.default #post-info .cmx-post-topline .topic-actions {
+  width: auto;
+  margin: 0;
+  justify-content: flex-start;
+  gap: 6px;
+}
+/* Badges and action buttons are one visual set: same height, padding, radius
+   and type scale, so the row reads as a single strip of chips. */
+body.default #post-info .cmx-post-topline :is(#post-firstinfo > *, .topic-actions :where(.post-edit, button, summary)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-width: 4.75rem;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+body.default :where(#article-container, .topic-thread .post .body) {
+  min-width: 0;
+  color: var(--default-fontcolor);
+  font-size: 1rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+body.default .post-reply .body { margin-top: .75rem; }
+body.default :where(#article-container, .topic-thread .post .body) > :first-child { margin-top: 0; }
+body.default :where(#article-container, .topic-thread .post .body) > :last-child { margin-bottom: 0; }
+body.default :where(#article-container, .topic-thread .post .body) p { margin: 0 0 1rem; }
+body.default :where(#article-container, .topic-thread .post .body) :where(h1, h2, h3, h4, h5, h6) { margin: 1.25em 0 .5em; line-height: 1.5; }
+body.default :where(#article-container, .topic-thread .post .body) a { text-decoration: underline; text-decoration-color: var(--default-main); text-underline-offset: 3px; }
+body.default :where(#article-container, .topic-thread .post .body) :where(img, iframe, video) { border-radius: 8px; }
+body.default :where(#article-container, .topic-thread .post .body) img { display: block; margin: 0 auto 1rem; }
+body.default :where(#article-container, .topic-thread .post .body) li::marker { color: var(--default-main); }
+body.default :where(#article-container, .topic-thread .post .body, .reply-quote-note) blockquote {
+  margin: 1rem 0;
+  padding: .5rem .8rem;
+  border: var(--style-border);
+  border-radius: 8px;
+  background: var(--default-secondbg);
+  color: var(--default-secondtext);
+}
+body.default :where(#article-container, .topic-thread .post .body) blockquote > :last-child { margin-bottom: 0; }
+body.default :where(#article-container, .topic-thread .post .body) :where(pre, code) { font: .9em/1.7 Consolas, Menlo, monospace; }
+body.default :where(#article-container, .topic-thread .post .body) pre { overflow: auto; padding: 1rem; border: var(--style-border); border-radius: 8px; background: var(--default-secondbg); }
+body.default :where(#article-container, .topic-thread .post .body) pre code { font-size: inherit; }
+body.default :where(#article-container, .topic-thread .post .body) table { display: block; width: max-content; max-width: 100%; overflow: auto; border-collapse: collapse; }
+body.default :where(#article-container, .topic-thread .post .body) :where(td, th) { padding: 5px 10px; border: var(--style-border); }
+body.default :where(#article-container, .topic-thread .post .body) th { background: var(--default-secondbg); }
+body.default :where(#article-container, .topic-thread .post .body) hr { margin: 1.75rem 0; border: 0; border-top: 2px dashed var(--default-main-op); }
+
+/* The Markdown plugin loads after the theme and uses fixed light-mode colors. */
+body.default .default-main :where(#article-container, .topic-thread .post .body) .markdown-body {
+  color: var(--default-fontcolor);
+  line-height: inherit;
+}
+body.default .default-main :where(#article-container, .topic-thread .post .body) .markdown-body :is(h1, h2, h3, h4, h5, h6) {
+  color: inherit;
+  border-color: var(--default-card-border);
+}
+body.default .default-main :where(#article-container, .topic-thread .post .body) .markdown-body a {
+  color: var(--default-main);
+  text-decoration-color: currentColor;
+}
+body.default .default-main :where(#article-container, .topic-thread .post .body) .markdown-body a:hover {
+  color: var(--default-main);
+  text-decoration-thickness: 2px;
+}
+body.default .default-main :where(#article-container, .topic-thread .post .body) .markdown-body :is(blockquote, .markdown-alert) {
+  background: var(--default-secondbg);
+  color: var(--default-fontcolor);
+}
+body.default .default-main :where(#article-container, .topic-thread .post .body) :not(pre) > code,
+body.default .default-main :where(#article-container, .topic-thread .post .body) .markdown-body :not(pre) > code {
+  padding: .12em .35em;
+  border-radius: 5px;
+  background: var(--default-card-btn-bg);
+  color: var(--default-fontcolor);
+  font: .95em/1.6 Consolas, Menlo, monospace;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+body.default .default-main :where(#article-container, .topic-thread .post .body) .markdown-table-wrap {
+  max-width: 100%;
+  margin-block: 1.1rem;
+  overflow-x: auto;
+  border: var(--style-border);
+  border-radius: 10px;
+  background: var(--default-card-bg);
+}
+body.default .default-main :where(#article-container, .topic-thread .post .body) .markdown-table-wrap table {
+  display: table;
+  width: 100%;
+  max-width: none;
+  color: var(--default-fontcolor);
+  font-size: 1em;
+  line-height: 1.65;
+}
+body.default .default-main :where(#article-container, .topic-thread .post .body) .markdown-table-wrap :is(th, td) {
+  min-width: 6rem;
+  padding: .55em .8em;
+  border: 0;
+  border-bottom: var(--style-border);
+  vertical-align: top;
+}
+body.default .default-main :where(#article-container, .topic-thread .post .body) .markdown-table-wrap th {
+  background: var(--default-card-btn-bg);
+  color: inherit;
+}
+body.default .default-main :where(#article-container, .topic-thread .post .body) .markdown-table-wrap tbody tr:nth-child(even) { background: var(--default-secondbg); }
+body.default .default-main :where(#article-container, .topic-thread .post .body) .markdown-table-wrap tbody tr:hover { background: var(--default-card-btn-bg); }
+
+body.default .reply-composer { margin-top: 1rem; }
+body.default .reply-composer-heading, body.default .reply-composer-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+body.default .reply-composer-heading :where(h2, p) { margin: 0; }
+body.default .reply-composer-heading > span { color: var(--default-secondtext); font-size: .8rem; }
+body.default .reply-editor { display: block; margin-top: 10px; font-weight: 600; }
+body.default .reply-editor textarea { min-height: 8rem; font-weight: 400; }
+body.default .reply-quote-note blockquote { white-space: pre-wrap; }
+body.default .locked-note { padding: 8px 14px; border: var(--style-border); border-radius: 8px; background: var(--default-main-op); }
+body.default .reply-guest-frame { position: relative; }
+body.default .reply-guest-frame textarea { pointer-events: none; }
+body.default .reply-guest-cta { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; }
+body.default .reply-guest-cta .primary { pointer-events: auto; }
+
+@media (max-width: 768px) {
+  body.default #page-header.post-bg.nav-fixed #nav #menus { display: none; }
+  body.default #post-hero { min-height: 16.5rem; }
+  body.default #post-info { align-items: center; padding: 5rem 6% 1.75rem; text-align: center; }
+  body.default #post-info .post-title { margin: .2rem 0 1.3rem; font-size: 1.3rem; }
+  body.default #post-info .topic-actions { justify-content: center; margin-top: .5rem; }
+  body.default #post-info .report-control[open] form { margin-inline: auto; }
+  body.default #post-meta { justify-content: center; font-size: .9em; }
+  body.default .default-main :where(.topic-page-heading, .topic-thread > .post, .reply-composer),
+  body.default .default-main .topic-thread > .post-reply { padding: 1rem; }
+  /* Narrow screens cannot fit the badges and four actions on one line, so the
+     action row drops directly under the badges, both centred. */
+  body.default #post-info .cmx-post-topline { justify-content: center; row-gap: .1rem; }
+  body.default #post-info .cmx-post-topline .topic-actions { justify-content: center; margin-top: 0; }
+}
