@@ -6,3 +6,40 @@
 .reply-floor{min-width:44px;min-height:25px;padding:0 8px;border:1px solid #d9e0f5;border-radius:5px;background:#f7f8ff;color:var(--accent);cursor:pointer;font:600 10px/1 Arial,"Microsoft YaHei",sans-serif}.reply-floor:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}.reply-quote-note{margin:-6px 0 12px;padding:9px 11px;border-left:3px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-size:11px}.reply-quote-note strong{display:block;margin-bottom:5px}.reply-quote-note blockquote{margin:0;padding-left:10px;border-left:2px solid rgba(49,94,251,.25);color:var(--muted);line-height:1.7;white-space:pre-wrap}
 @media(max-width:680px){.topic-page-heading{padding:20px 16px 16px;border-radius:8px 8px 0 0}.topic-heading-topline{padding-right:48px}.topic-title-row .post-edit{top:8px;right:16px}.topic-page-heading h1{font-size:22px}.topic-page-meta{gap:6px;margin-top:13px;font-size:10px}.topic-owner-avatar{width:23px;height:23px}.topic-page-meta>*+*:not(a):not(.topic-owner-avatar):before{margin-right:6px}.topic-thread{gap:9px}.topic-thread>.post-reply{padding:14px 14px 42px;border-radius:8px}.post-reply .reply-author{padding-right:0}.post-reply .post-edit{top:10px;right:14px}.post-reply .reply-floor{right:14px;bottom:12px}.topic-thread>.post-original{padding:0 16px 46px;border-radius:0 0 8px 8px}.post-original .post-floor{right:14px;bottom:12px}.reply-avatar{width:34px;height:34px;border-radius:8px}.reply-author{align-items:flex-start}.reply-author-meta{align-items:flex-start;flex-direction:column;gap:1px;padding-top:1px}.reply-author-meta>a{max-width:55vw}.reply-author-meta time:before{content:none}.reply-floor{margin-top:2px}.topic-thread>.post .body{margin:14px 0 0;font-size:14px;line-height:1.85}.topic-thread>.post-original .body{margin-top:0;padding-top:16px}.topic-thread>.post .body pre{padding:11px;font-size:12px}.reply-actions{margin-left:0}.reply-composer{margin-top:12px;padding:17px 14px}.reply-composer-heading,.reply-composer-actions{align-items:stretch;flex-direction:column}.reply-composer-heading>span{font-size:10px}.reply-composer-actions .primary{width:100%}.replies-heading{margin-top:8px;padding-inline:2px}}
 .reply-guest-frame{position:relative}.reply-guest-frame textarea{pointer-events:none}.reply-guest-cta{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;background:rgba(250,251,255,.6);text-align:center}.reply-guest-cta .primary{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;min-width:132px;line-height:1;box-shadow:0 8px 22px rgba(49,94,251,.3)}
+
+/* 正文图片灯箱：点击放大，多图可左右切换。 */
+.topic-thread>.post .body img.dbb-zoomable{cursor:zoom-in}
+.topic-thread>.post .body img.dbb-zoomable:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body.dbb-viewer-open{overflow:hidden}
+.dbb-image-viewer{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:3.5rem 4.5rem;background:rgb(12 16 24 / 88%);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+.dbb-image-viewer.is-open{opacity:1;visibility:visible}
+.dbb-image-viewer figure{display:flex;flex-direction:column;align-items:center;gap:.7rem;max-width:100%;max-height:100%;margin:0}
+.dbb-image-viewer figure img{display:block;width:auto;height:auto;max-width:min(1280px,calc(100vw - 9rem));max-height:calc(100vh - 8rem);margin:0;border-radius:6px;background:#fff;box-shadow:0 18px 48px rgb(0 0 0 / 45%);object-fit:contain;cursor:default;user-select:none}
+.dbb-image-viewer figcaption{max-width:min(60rem,86vw);color:rgb(255 255 255 / 80%);font-size:12px;line-height:1.6;text-align:center;overflow-wrap:anywhere}
+.dbb-image-viewer figcaption[hidden]{display:none}
+.dbb-image-viewer-count{position:absolute;top:1.05rem;left:50%;padding:2px 12px;border-radius:999px;background:rgb(255 255 255 / 14%);color:#fff;font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:.04em;transform:translateX(-50%)}
+.dbb-image-viewer.is-single .dbb-image-viewer-count,.dbb-image-viewer.is-single .dbb-image-viewer-nav{display:none}
+.dbb-image-viewer-close,.dbb-image-viewer-nav{position:absolute;display:grid;place-items:center;padding:0;border:1px solid rgb(255 255 255 / 26%);border-radius:50%;background:rgb(255 255 255 / 10%);color:#fff;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.dbb-image-viewer-close:hover,.dbb-image-viewer-nav:hover{background:rgb(255 255 255 / 22%);border-color:rgb(255 255 255 / 48%)}
+.dbb-image-viewer-close:focus-visible,.dbb-image-viewer-nav:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.dbb-image-viewer-close{top:1rem;right:1rem;width:40px;height:40px}
+.dbb-image-viewer-nav{top:50%;width:44px;height:44px;transform:translateY(-50%)}
+.dbb-image-viewer-nav.is-prev{left:1rem}
+.dbb-image-viewer-nav.is-next{right:1rem}
+.dbb-image-viewer-close svg{width:18px;height:18px}
+.dbb-image-viewer-nav svg{width:20px;height:20px}
+@media(max-width:680px){
+.dbb-image-viewer{padding:3.5rem .75rem 4rem}
+.dbb-image-viewer figure img{max-width:calc(100vw - 1.5rem);max-height:calc(100vh - 9rem)}
+.dbb-image-viewer-nav{top:auto;bottom:1rem;width:40px;height:40px;transform:none}
+.dbb-image-viewer-nav.is-prev{left:calc(50% - 56px)}
+.dbb-image-viewer-nav.is-next{right:calc(50% - 56px)}
+}
+
+/* 图片灯箱缩放 */
+.dbb-image-viewer{overflow:hidden}
+.dbb-image-viewer figure img{transform-origin:center center;-webkit-user-drag:none}
+.dbb-image-viewer.is-zoomed figure img{cursor:grab;touch-action:none}
+.dbb-image-viewer.is-dragging figure img{cursor:grabbing}
+.dbb-image-viewer figcaption{position:relative;z-index:2}
+.dbb-image-viewer-count,.dbb-image-viewer-close,.dbb-image-viewer-nav{z-index:2}

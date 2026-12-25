@@ -766,7 +766,7 @@ body { background: #f4f7fb; }
   box-shadow: none;
 }
 
-/* 正文图片灯箱：点击放大查看。 */
+/* 正文图片灯箱：点击放大查看，多图可左右切换。 */
 .post .body img.aurora-zoomable { cursor: zoom-in; }
 .post .body img.aurora-zoomable:focus-visible { outline: 2px solid var(--aurora-coral); outline-offset: 2px; }
 body.aurora-viewer-open { overflow: hidden; }
@@ -777,7 +777,7 @@ body.aurora-viewer-open { overflow: hidden; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2.5rem;
+  padding: 3.5rem 4.5rem;
   background: rgb(18 22 24 / 88%);
   opacity: 0;
   visibility: hidden;
@@ -793,33 +793,48 @@ body.aurora-viewer-open { overflow: hidden; }
   max-height: 100%;
   margin: 0;
 }
-.aurora-image-viewer img {
+.aurora-image-viewer figure img {
   width: auto;
   height: auto;
-  max-width: min(1200px, calc(100vw - 5rem));
-  max-height: calc(100vh - 7rem);
+  max-width: min(1200px, calc(100vw - 9rem));
+  max-height: calc(100vh - 8rem);
+  margin: 0;
   border-radius: 4px;
   background: #fff;
   box-shadow: 0 18px 48px rgb(0 0 0 / 45%);
   cursor: default;
   object-fit: contain;
+  user-select: none;
 }
 .aurora-image-viewer figcaption {
-  max-width: min(60rem, 90vw);
+  max-width: min(60rem, 86vw);
   color: rgb(255 255 255 / 78%);
   font-size: .82rem;
   line-height: 1.6;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 .aurora-image-viewer figcaption[hidden] { display: none; }
-.aurora-image-viewer-close {
+.aurora-image-viewer-count {
   position: absolute;
-  top: .9rem;
-  right: .9rem;
+  top: 1.05rem;
+  left: 50%;
+  padding: .15rem .8rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 14%);
+  color: #fff;
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+  transform: translateX(-50%);
+}
+.aurora-image-viewer.is-single .aurora-image-viewer-count,
+.aurora-image-viewer.is-single .aurora-image-viewer-nav { display: none; }
+.aurora-image-viewer-close,
+.aurora-image-viewer-nav {
+  position: absolute;
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
   padding: 0;
   border: 1px solid rgb(255 255 255 / 26%);
   border-radius: 50%;
@@ -828,14 +843,45 @@ body.aurora-viewer-open { overflow: hidden; }
   cursor: pointer;
   transition: background .2s ease, border-color .2s ease;
 }
-.aurora-image-viewer-close:hover { background: rgb(255 255 255 / 22%); border-color: rgb(255 255 255 / 50%); }
+.aurora-image-viewer-close:hover,
+.aurora-image-viewer-nav:hover { background: rgb(255 255 255 / 22%); border-color: rgb(255 255 255 / 50%); }
+.aurora-image-viewer-close:focus-visible,
+.aurora-image-viewer-nav:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.aurora-image-viewer-close {
+  top: .9rem;
+  right: .9rem;
+  width: 38px;
+  height: 38px;
+}
+.aurora-image-viewer-nav {
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+}
+.aurora-image-viewer-nav.is-prev { left: 1rem; }
+.aurora-image-viewer-nav.is-next { right: 1rem; }
 .aurora-image-viewer-close svg { width: 18px; height: 18px; }
+.aurora-image-viewer-nav svg { width: 20px; height: 20px; }
 @media (max-width: 600px) {
-  .aurora-image-viewer { padding: 1rem; }
-  .aurora-image-viewer img { max-width: calc(100vw - 2rem); max-height: calc(100vh - 5rem); }
+  .aurora-image-viewer { padding: 3.5rem .75rem 4rem; }
+  .aurora-image-viewer figure img { max-width: calc(100vw - 1.5rem); max-height: calc(100vh - 9rem); }
+  .aurora-image-viewer-nav { top: auto; bottom: 1rem; width: 40px; height: 40px; transform: none; }
+  .aurora-image-viewer-nav.is-prev { left: calc(50% - 56px); }
+  .aurora-image-viewer-nav.is-next { right: calc(50% - 56px); }
   .aurora-image-viewer-close { top: .5rem; right: .5rem; }
 }
 .reply-guest-frame { position: relative; }
 .reply-guest-frame textarea { pointer-events: none; }
 .reply-guest-cta { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; padding: 1rem; text-align: center; }
 .reply-guest-cta .primary { pointer-events: auto; }
+
+/* 图片灯箱缩放 */
+.aurora-image-viewer { overflow: hidden; }
+.aurora-image-viewer figure img { transform-origin: center center; -webkit-user-drag: none; }
+.aurora-image-viewer.is-zoomed figure img { cursor: grab; touch-action: none; }
+.aurora-image-viewer.is-dragging figure img { cursor: grabbing; }
+.aurora-image-viewer figcaption { position: relative; z-index: 2; }
+.aurora-image-viewer-count,
+.aurora-image-viewer-close,
+.aurora-image-viewer-nav { z-index: 2; }
